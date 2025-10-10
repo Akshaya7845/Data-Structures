@@ -1,21 +1,21 @@
 using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
+using System.Collections.Generic; // it uses list dictionary ,stack, list collections
+using System.Globalization;//to handle decimal and date format
+using System.IO;//handles files input and output
 using StockTrendApp.Model;
 using StockTrendApp.View;
-using System.Linq;
+using System.Linq;//to search or convert like list
 
 namespace StockTrendApp.Controller
 {
     public class StockController
     {
-        private Stack<StockPrice> stockHistory = new Stack<StockPrice>();
+        private Stack<StockPrice> stockHistory = new Stack<StockPrice>();//current data in one stack
         private Stack<StockPrice> redoStack = new Stack<StockPrice>();
         private List<StockPrice> allData = new List<StockPrice>();
 
         private StockView view;
-
+        //constructoe we pass the the view object here
         public StockController(StockView view)
         {
             this.view = view;
@@ -46,7 +46,7 @@ namespace StockTrendApp.Controller
 
                 try
                 {
-                    var stock = new StockPrice
+                    var stock = new StockPrice//stockprice object is created and push all the data as object assign
                     {
                         Date = DateTime.Parse(cols[0]),
                         Open = string.IsNullOrWhiteSpace(cols[1]) ? 0.0m : decimal.Parse(cols[1], CultureInfo.InvariantCulture),
@@ -56,9 +56,9 @@ namespace StockTrendApp.Controller
                         Volume = string.IsNullOrWhiteSpace(cols[5]) ? 0 : long.Parse(cols[5]),
                         Name = cols[6]
                     };
-
+                    //push all the data in the stack 
                     stockHistory.Push(stock);
-                    allData.Add(stock);
+                    allData.Add(stock);//for backup add that data in the alldata
                 }
                 catch (FormatException fe)
                 {
@@ -86,7 +86,7 @@ namespace StockTrendApp.Controller
 
             if (DateTime.TryParse(input, out DateTime targetDate))
             {
-                // convert stack to list for searching
+                // convert stack to list for searching an item
                 var tempList = stockHistory.ToList();
                 var itemToUndo = tempList.Find(s => s.Date.Date == targetDate.Date);
                 if (itemToUndo != null)
@@ -94,7 +94,7 @@ namespace StockTrendApp.Controller
                     // remove from stack and rebuild it without the item
                     tempList.Remove(itemToUndo);
                     stockHistory = new Stack<StockPrice>(tempList); // rebuild stack
-                    redoStack.Push(itemToUndo);
+                    redoStack.Push(itemToUndo);//after that undo item is pushe to redo stack
                     view.DisplayMessage($"Undo: Removed stock for {itemToUndo.Date.ToShortDateString()}");
                 }
                 else
@@ -127,7 +127,7 @@ namespace StockTrendApp.Controller
                 {
                     tempRedoList.Remove(itemToRedo);
                     redoStack = new Stack<StockPrice>(tempRedoList); // rebuild redoStack
-                    stockHistory.Push(itemToRedo);
+                    stockHistory.Push(itemToRedo);//after redo it push to the stockhistory stack
                     view.DisplayMessage($"Redo: Restored stock for {itemToRedo.Date.ToShortDateString()}");
                 }
                 else
@@ -140,8 +140,6 @@ namespace StockTrendApp.Controller
                 view.DisplayMessage("Invalid date format.");
             }
         }
-
-
         public void ShowAll()
         {
             view.DisplayStockList(stockHistory);
@@ -162,7 +160,7 @@ namespace StockTrendApp.Controller
 
             view.DisplayMessage($"Showing records {start} to {end} out of {allData.Count} total:");
 
-            for (int i = start - 1; i < end; i++) 
+            for (int i = start - 1; i < end; i++) //from index 0 to end
             {
                 var stock = allData[i];
                 view.DisplayMessage(
@@ -185,15 +183,15 @@ namespace StockTrendApp.Controller
 
             foreach (var stock in filtered)
             {
-                while (maxStack.Count > 0 && stock.High > maxStack.Peek())
-                    maxStack.Pop();
-                maxStack.Push(stock.High);
+                while (maxStack.Count > 0 && stock.High > maxStack.Peek()) //here it just show the top stack value not remove or pop
+                    maxStack.Pop();//if it yes and thehn the stock value is pop 
+                maxStack.Push(stock.High);//replace to new value to get that max value
 
                 while (minStack.Count > 0 && stock.Low < minStack.Peek())
                     minStack.Pop();
                 minStack.Push(stock.Low);
             }
-
+           
             maxHigh = maxStack.Peek();
             minLow = minStack.Peek();
 

@@ -11,7 +11,7 @@ namespace StockTrendApp.View
             Console.WriteLine(stock.ToString());
         }
 
-        public void DisplayStockList(IEnumerable<StockPrice> stocks)
+        public void DisplayStockList(IEnumerable<StockPrice> stocks)//ienumerable is used for all the list ,stack,array like all colections
         {
             foreach (var stock in stocks)
             {
