@@ -7,7 +7,7 @@ namespace MovieLinkedListApp.View
     {
         public void ShowMenu()
         {
-            Console.WriteLine("\n===== Movie Linked List System =====");
+            Console.WriteLine("\n---------Movie Linked List System-----------");
             Console.WriteLine("1. Insert Movie");
             Console.WriteLine("2. Delete Movie");
             Console.WriteLine("3. Traverse");

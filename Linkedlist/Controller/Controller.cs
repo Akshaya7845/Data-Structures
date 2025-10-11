@@ -7,16 +7,15 @@ using System.IO;
 namespace MovieLinkedListApp.Controller
 {
     public class MovieController
-    {
+    {   //objects
         private MovieView view = new MovieView();
         private SinglyLinkedList singly = new SinglyLinkedList();
         private DoublyLinkedList doubly = new DoublyLinkedList();
         private CircularLinkedList circular = new CircularLinkedList();
-
+        //constructor
         public MovieController()
         {
-            string csvPath = "movies.csv"; // <-- CHANGE THIS TO YOUR FILE PATH
-
+            string csvPath = "movies.csv";//file path set
             LoadMoviesFromCsv(csvPath);
         }
 
@@ -31,7 +30,7 @@ namespace MovieLinkedListApp.Controller
             Console.WriteLine("Loading movies from CSV...");
 
             var lines = File.ReadAllLines(filePath);
-            // Skip header line
+            // skip header line
             for (int i = 1; i < lines.Length; i++)
             {
                 var parts = SafeSplitCsv(lines[i]);
@@ -39,7 +38,7 @@ namespace MovieLinkedListApp.Controller
 
                 try
                 {
-                    // Parse only required columns
+                    // parse only required columns
                     string title = parts[1].Trim();
                     int year = int.Parse(parts[2].Trim());
                     string genre = parts[5].Trim();
@@ -72,12 +71,12 @@ namespace MovieLinkedListApp.Controller
 
                 if (c == '"')
                 {
-                    // Toggle the inQuotes flag
+                    // toggle the inquotes flag
                     inQuotes = !inQuotes;
                 }
                 else if (c == ',' && !inQuotes)
                 {
-                    // Field separator (only if not inside quotes)
+                    // field separator only if not inside quotes
                     result.Add(current.Trim().Trim('"'));
                     current = "";
                 }
@@ -87,7 +86,7 @@ namespace MovieLinkedListApp.Controller
                 }
             }
 
-            // Add the last field
+            // add the last field
             result.Add(current.Trim().Trim('"'));
 
             return result.ToArray();

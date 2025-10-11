@@ -4,10 +4,10 @@ namespace MovieLinkedListApp.Model
 {
     public class DNode
     {
-        public Movie Data;
-        public DNode Prev;
-        public DNode Next;
-
+        public Movie Data;//node
+        public DNode Prev;//node before
+        public DNode Next;//node after
+        //constructor
         public DNode(Movie data)
         {
             Data = data;
@@ -17,26 +17,25 @@ namespace MovieLinkedListApp.Model
     }
 
     public class DoublyLinkedList
-    {
+    {   
         private DNode head;
 
         public void Insert(Movie data)
-        {
+        {   //if head become null thn set as newnode =head
             DNode newNode = new DNode(data);
             if (head == null)
             {
                 head = newNode;
                 return;
             }
-
+            //if head is not null then the it loops until it reach the end node
             DNode temp = head;
             while (temp.Next != null)
                 temp = temp.Next;
 
             temp.Next = newNode;
             newNode.Prev = temp;
-        }
-
+        }//first to last forward it print data
         public void TraverseForward()
         {
             DNode temp = head;
@@ -46,15 +45,14 @@ namespace MovieLinkedListApp.Model
                 temp = temp.Next;
             }
         }
-
         public void TraverseBackward()
         {
             if (head == null) return;
-
+            //first go to lat node 
             DNode temp = head;
             while (temp.Next != null)
                 temp = temp.Next;
-
+            //then loops start from last to first
             while (temp != null)
             {
                 Console.WriteLine(temp.Data);
@@ -66,16 +64,16 @@ namespace MovieLinkedListApp.Model
         {
             DNode current = head, temp = null;
 
-            // Swap next and prev for each node
+            // swap next and prev for each node
             while (current != null)
             {
                 temp = current.Prev;
                 current.Prev = current.Next;
                 current.Next = temp;
-                current = current.Prev; // move to next node (which is actually the previous)
+                current = current.Prev; // move to next node which is actually the previous
             }
 
-            // Fix head if list is not empty
+            // fix head if list is not empty
             if (temp != null)
                 head = temp.Prev;
 
